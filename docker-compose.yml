@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  todo-service:
+    build: ./todo-service
+    container_name: todo-service
+    ports:
+      - "8004:80"
+    volumes:
+      - todo_data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  shorturl-service:
+    build: ./shorturl-service
+    container_name: shorturl-service
+    ports:
+      - "8005:80"
+    volumes:
+      - shorturl_data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  todo_data:
+    name: todo_data
+  shorturl_data:
+    name: shorturl_data
+
